@@ -27,5 +27,5 @@ Back to [[00 - Kovanica Protocol MOC]]
 ## Related Notes
 - [[03 - PRO-21 Address & Cryptography]]
 - [[04 - Wave A-D Protocol Features]]
-- [[06 - Five-Repository Ecosystem]]
+- [[06 - Six-Repository Ecosystem]]
 - [[09 - Developer SDK & Playground]]

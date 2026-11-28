@@ -66,13 +66,13 @@ sdk_version: 0.9.0
       <li>[[04 - Wave A-D Protocol Features]] — Batches, EIP-1559, Passkeys, Bridge</li>
       <li>[[05 - DeFi, AMM & KVP-106 RWA]] — /swap, /pools, /rwa & compliance</li>
       <li>[[08 - Client Applications & Browser Extension]] — wallet-web, MV3, Desktop, Mobile</li>
-      <li>[[09 - Developer SDK & Playground]] — kovanica-sdk v0.9.0 & 4-group studio</li>
+      <li>[[09 - Developer SDK & Playground]] — kovanica-sdk v0.10.0 & 4-group studio</li>
     </ul>
   </div>
   <div class="kovanica-card">
     <h3>3 · Web, Revenue & Mainnet</h3>
     <ul>
-      <li>[[06 - Five-Repository Ecosystem]] — BetterCallDzuks/* architecture</li>
+      <li>[[06 - Six-Repository Ecosystem]] — BetterCallDzuks/* architecture</li>
       <li>[[07 - Web Properties & 5-Tab IA]] — kovanica.online & 5 function tabs</li>
       <li>[[11 - Revenue & Non-Token Monetization]] — 6 streams live on /pricing</li>
       <li>[[12 - Security, Audit & Mainnet 1.1.2027]] — Audit freeze & chain isolation</li>
@@ -96,7 +96,7 @@ sdk_version: 0.9.0
 
 ```mermaid
 flowchart LR
-    L1["kovanica-l1\nHybrid PoW + GHOSTDAG\nWasmi Runtime"] -->|"JSON-RPC 2.0 / WS"| SDK["kovanica-sdk v0.9.0"]
+    L1["kovanica-l1\nHybrid PoW + GHOSTDAG\nWasmi Runtime"] -->|"JSON-RPC 2.0 / WS"| SDK["kovanica-sdk v0.10.0"]
     SDK --> WEB["kovanica-web\n38 Routes · 5 Tabs"]
     SDK --> APPS["kovanica-apps\nwallet-web · MV3 · Desktop · Mobile"]
     SDK --> PG["kovanica-playground\n4-Group Dev Studio"]

@@ -38,5 +38,5 @@ Full live audit & 3-node dress rehearsal runbook lives in `kovanica-web/docs/pre
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
 - [[03 - PRO-21 Address & Cryptography]]
-- [[06 - Five-Repository Ecosystem]]
+- [[06 - Six-Repository Ecosystem]]
 - [[00 - Kovanica Protocol MOC]]

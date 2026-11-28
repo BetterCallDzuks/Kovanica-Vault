@@ -71,10 +71,10 @@ tags:
 
 ---
 
-## 7. Five-Repository Ecosystem
+## 7. Six-Repository Ecosystem
 
 1. **`kovanica-l1`** — Rust L1 node, consensus, Wasmi, RPC, Stratum, Faucet, Indexer, CLI
-2. **`kovanica-sdk` (`v0.9.0`)** — TypeScript browser/Node SDK, failover RPC/WS, offline codecs
+2. **`kovanica-sdk` (`v0.10.0`)** — TypeScript browser/Node SDK, failover RPC/WS, offline codecs
 3. **`kovanica-web`** — Public portal (`kovanica.online`), 38 routes, 5 pure function tabs, left-to-right BlockDAG Explorer
 4. **`kovanica-apps`** — `wallet-web`, MV3 `browser-extension` (`window.kovanica`), Desktop & Mobile
 5. **`kovanica-playground`** — Interactive RPC console & 4-group developer studio

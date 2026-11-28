@@ -29,6 +29,6 @@ A read-only developer console and interactive studio (zero private key custody) 
 
 ## Related Notes
 - [[04 - Wave A-D Protocol Features]]
-- [[06 - Five-Repository Ecosystem]]
+- [[06 - Six-Repository Ecosystem]]
 - [[07 - Web Properties & 5-Tab IA]]
 - [[08 - Client Applications & Browser Extension]]

@@ -38,7 +38,7 @@ curl -sS -X POST https://testnet.kovanica.online/api/rwa/derive \
   }'
 ```
 
-## 4. Connect with `kovanica-sdk` (`v0.9.0`)
+## 4. Connect with `kovanica-sdk` (`v0.10.0`)
 
 ```ts
 import { KovanicaClient } from "kovanica-sdk";
@@ -66,7 +66,7 @@ kovanica mine \
 ```
 
 ## Related Notes
-- [[06 - Five-Repository Ecosystem]]
+- [[06 - Six-Repository Ecosystem]]
 - [[09 - Developer SDK & Playground]]
 - [[10 - Mining Pool & Stratum V1 TLS]]
 - [[05 - DeFi, AMM & KVP-106 RWA]]

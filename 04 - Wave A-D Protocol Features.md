@@ -10,7 +10,7 @@ tags:
 
 Back to [[00 - Kovanica Protocol MOC]]
 
-Kovanica ships four coordinated protocol & UX waves across `kovanica-l1`, `kovanica-sdk v0.9.0`, `kovanica-web`, `kovanica-apps`, and `kovanica-playground`:
+Kovanica ships four coordinated protocol & UX waves across `kovanica-l1`, `kovanica-sdk v0.10.0`, `kovanica-web`, `kovanica-apps`, and `kovanica-playground`:
 
 | Wave | Capabilities | Where It Lives |
 | :--- | :--- | :--- |

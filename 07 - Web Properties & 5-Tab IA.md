@@ -41,6 +41,6 @@ A single-source-of-truth `NAV_GROUPS` in `Shell` (shared with `HomeTestnet` and 
 
 ## Related Notes
 - [[05 - DeFi, AMM & KVP-106 RWA]]
-- [[06 - Five-Repository Ecosystem]]
+- [[06 - Six-Repository Ecosystem]]
 - [[10 - Mining Pool & Stratum V1 TLS]]
 - [[11 - Revenue & Non-Token Monetization]]
