@@ -4,14 +4,17 @@ tags:
   - sdk
   - playground
   - web
-sdk_version: 0.9.0
+sdk_version: 1.0.0
 ---
 
 # 14 · Developer Quickstart & RPC Cookbook
 
-Back to [[00 - Kovanica Protocol MOC]] · Live Reference: [testnet.kovanica.online/api-reference](https://testnet.kovanica.online/api-reference)
+Back to [[00 - Kovanica Protocol MOC]] · Reference: [testnet.kovanica.online/api-reference](https://testnet.kovanica.online/api-reference)
 
-## 1. Query Live Testnet JSON-RPC (`Chain 2`)
+> [!WARNING] Public testnet offline
+> Chain 2 has been down since 2026-11-30 (`seed1` retired; no replacement host ordered). The commands below are for the relaunch and will not return data until the testnet is back.
+
+## 1. Query Testnet JSON-RPC (`Chain 2`)
 
 ```bash
 curl -sS -X POST https://rpc-testnet.kovanica.online/rpc \
@@ -19,7 +22,7 @@ curl -sS -X POST https://rpc-testnet.kovanica.online/rpc \
   -d '{"jsonrpc":"2.0","id":1,"method":"kovanica_syncStatus","params":[]}'
 ```
 
-## 2. Check Live Wave B Base Fee & Storage Deposit
+## 2. Check Wave B Base Fee & Storage Deposit
 
 ```bash
 curl -sS https://testnet.kovanica.online/api/base_fee
@@ -38,7 +41,7 @@ curl -sS -X POST https://testnet.kovanica.online/api/rwa/derive \
   }'
 ```
 
-## 4. Connect with `kovanica-sdk` (`v0.10.0`)
+## 4. Connect with `kovanica-sdk` (`v1.0.0`)
 
 ```ts
 import { KovanicaClient } from "kovanica-sdk";

@@ -14,7 +14,7 @@ Back to [[00 - Kovanica Protocol MOC]]
 
 | App | Platform / Stack | Key Capabilities |
 | :--- | :--- | :--- |
-| **`wallet-web`** | React / TanStack Start + `kovanica-sdk v0.10.0` | Unified `kovanica.online` dark zinc + gold UI, multi-endpoint RPC failover, finality watcher, inline SVG Receive QR (`kvnc...dag` + KVP-103 `st:kvnc:...`), 3-sub-tab Contracts workspace, air-gap `kvnc-tx:v1:` envelopes |
+| **`wallet-web`** | React / TanStack Start + `kovanica-sdk v1.0.0` | Unified `kovanica.online` dark zinc + gold UI, multi-endpoint RPC failover, finality watcher, inline SVG Receive QR (`kvnc...dag` + KVP-103 `st:kvnc:...`), 3-sub-tab Contracts workspace, air-gap `kvnc-tx:v1:` envelopes |
 | **`browser-extension`** | Chrome / Brave / Firefox **MV3** | Unified `kovanica.online` dark zinc + gold UI, KVNC coin branding, KVP-102 token watchlist & send, KVP-103 stealth meta-address receive (`window.kovanica.getStealthMetaAddress()`), offline inline-SVG QR receive, AMM/RWA/KVP-102 signing previews, dual Chrome/Firefox MV3 builds & refreshed dark zinc + gold Chrome Web Store / Firefox AMO submission kit (`store-assets/`) |
 
 > [!TIP] Store Submission Readiness (Updated in `kovanica-apps#33–#37`, Privacy Live in `kovanica-web#42`)
