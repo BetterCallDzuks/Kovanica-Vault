@@ -15,7 +15,7 @@ Back to [[00 - Kovanica Protocol MOC]]
 | Network | Chain ID | Canonical Tag | Status |
 | :--- | :---: | :--- | :--- |
 | **Mainnet** | `1` | `1-f35df34c92001436` | Audit-frozen RC (`v1.0.0-mainnet`) · Launches **1.1.2027** |
-| **Testnet** | `2` | `2-24cdb5fadd98b207` | **Live** (`rpc-testnet.kovanica.online`, `seed1.kovanica.online:8000`) |
+| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v0.3.0-node` Published** (`rpc-testnet.kovanica.online`, multi-seed `testnet.kovanica.online:8000`) |
 | **Devnet** | `3` | `3-<ephemeral>` | Local development only |
 
 ## Engineering & Governance Guardrails
@@ -34,7 +34,14 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
 - **Testnet Faucet (`kovanica-chain2-faucet`) — RESOLVED:** Fixed missing `KOVANICA_FAUCET_PASSPHRASE` container env; now `Up (healthy)` and returning `OK` on `/health`.
 - **VPS `seed1` (`145.223.116.178`) Disk Hygiene — IMPROVED:** Reclaimed ~7.5 GB of Docker/npm/sccache/Playwright caches & systemd journals, bringing `/` from `75%` down to **`70–71%`** (`58G` free).
 - **Security Hardening Completion (`2026-11-28`):** All P0, P1, P2, and P3 security audit items across `kovanica-l1` (including Stratum TLS hardening & `ConcurrencyLimitLayer`, bincode size bounds, contract RPC handler short-circuiting, and systemd sandboxing) are fully implemented, verified in CI, and merged into `main`. The external audit dossier (`kovanica-audit-dossier-fc5e54f.tar.gz`) is packaged and ready for auditor sign-off.
-- **Remaining Pre-Mainnet Gates:** Provision Cloudflare DNS records (`pool`, `rpc-mainnet`, `seed2`, `seed3`, apex `CAA`), bring online independent `seed2` & `seed3` VPS hosts, open external TCP `:8000` P2P on all 3 seeds, and execute the full-mesh 3-node dress rehearsal.
+- **Remaining Pre-Mainnet Gates:** Provision Cloudflare DNS records (`testnet.kovanica.online` multi-seed A records, `pool`, `rpc-mainnet`, `seed.kovanica.online`, apex `CAA`), deploy the 3-seed fleet from `ops/provision/`, open external TCP `:8000` P2P on all 3 seeds, and execute the full-mesh 3-node dress rehearsal.
+
+## Multi-Seed Hardening, `v0.3.0-node` Release & Relaunch Readiness (`2026-12-01` – `2026-12-02`)
+
+- **Retired Single-VPS Assumption (`kovanica-l1` PRs #43–#47):** Replaced retired `seed1.kovanica.online` single-host assumptions with multi-seed DNS bootstrap (`testnet.kovanica.online:8000` / `mainnet.kovanica.online:8000`) and added repeatable Ansible + cloud-init provisioning roles under `ops/provision/` (all 18 YAML files & `ops/monitoring/validate-monitoring.py` validated).
+- **Security Advisory Cleared (`kovanica-l1` PR #48):** Bumped `snow` `0.10.0` → `0.10.2` (clearing `RUSTSEC-2026-0626`) and pointed `node/scripts/install.sh` at `BetterCallDzuks/kovanica-l1`; all CI gates (`cargo deny`, `cargo audit`, `gitleaks`, workspace tests) green.
+- **Published `v0.3.0-node` Release (`04d8984`):** Automated GitHub Release live with `x86_64`, `aarch64`, deterministic chain-2 genesis bundle (`sha256: 5857c83e...`, canonical tag `2-24cdb5fadd98b207`), and `SHA256SUMS`. End-to-end `install.sh --no-service` verified and `kovanica-web` `/download/*` routes updated to redirect directly to the release assets (PR #62).
+- **Mainnet Ceremony Dry-Run Verified:** `ops/genesis/ceremony.sh --network mainnet` refuses `--generate-keys`, reproduces byte-identical `mainnet/` genesis files deterministically, and cuts a chain-1 bundle matching canonical tag `1-f35df34c92001436` (`sha256: d0ac07ba...`).
 
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
