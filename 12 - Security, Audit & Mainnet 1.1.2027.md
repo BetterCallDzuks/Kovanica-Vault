@@ -15,7 +15,7 @@ Back to [[00 - Kovanica Protocol MOC]]
 | Network | Chain ID | Canonical Tag | Status |
 | :--- | :---: | :--- | :--- |
 | **Mainnet** | `1` | `1-f35df34c92001436` | Audit-frozen RC (`v1.0.0-mainnet`) · Launches **1.1.2027** |
-| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v0.3.0-node` published** · public testnet **down** since 2026-11-30 (`seed1` retired) · relaunch pending |
+| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v1.0.1-node` tagged (`9bb2dc1`)** · public testnet **down** since 2026-11-30 (`seed1` retired) · relaunch pending |
 | **Devnet** | `3` | `3-<ephemeral>` | Local development only |
 
 ## Engineering & Governance Guardrails
@@ -51,7 +51,18 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
   - Execution & Wasmi Runtime (`#56`, `#57`, `#59`, `#60`): atomic batch rollback, hybrid treasury vesting at 4s cadence + fail-closed `NoStake82M` guard, rejection of NaN-producing WASM float operators for cross-arch determinism, enforced Wasmi compile limits, host storage key/probe & CPI gas metering, and CPI breadth cap.
   - Consensus Replay & Audit Minors (`#58`, `#61`): scoped MysticGhost replay `previous_tips` to prior rounds, closed Track 1–3 minors, added mainnet genesis tag pin test, and synced ADR/tokenomics docs.
 - **`kovanica-sdk` Hardening (`#38`–`#39`, `main` @ `44221f6`):** Zeroized wallet secrets, hid `secretKey` from JSON serialization, added canonical DNS seeds/RPC defaults, and replaced variable-time BigInt Ed25519 math with constant-time `@noble/curves`.
-- **Ecosystem Alignment:** `kovanica-apps` defaulted fresh MV3 browser extension installs to Testnet Chain 2 (`#44`) and synced SDK/L1 pins (`#45`); `kovanica-playground` synced SDK pin to `44221f6` (`#34`).
+- **Ecosystem Alignment:** `kovanica-apps` defaulted fresh MV3 browser extension installs to Testnet Chain 2 (`#44`) and synced SDK/L1 pins (`#45`, `#46`); `kovanica-playground` synced SDK pin to `44221f6` (`#34`).
+
+## Full-Ecosystem Security Audit Tracks 4–8 & `v1.0.1-node` Release (`2026-12-02`)
+
+- **L1 Network, RPC, Mempool & Stratum (`kovanica-l1#62` → `bc48b35`, Track 4):** Non-destructive `getWork` mempool peek, atomic eviction planning, overflow-checked `getLogs` range bounds, `eth_call`/`eth_estimateGas` gas cap & semaphore-bounded `spawn_blocking`, socket-IP-only `ban_peer`, PoW `MAX_TARGET_BITS` floor & pre-hash target verification, `Sponsored` bincode depth guard, and Stratum share/block dedup + pre-parse rate limiting.
+- **L1 Storage, Snapshot & FFI (`kovanica-l1#63` → `cc81800`, Track 5):** PoW header verification in `sync_mobile_node_peer`, JNI `catch_unwind` boundaries, `kovanica-snapshot` symlink/integrity/16 MiB caps, `Account` corruption propagation instead of silent defaults, read-before-delete in `prune_dag_below`, atomic `export_snapshot`, and `wallet-core`/`light-ffi` secret zeroization.
+- **L1 Protocol Modules (`kovanica-l1#64` → `ac64abe`, Track 6):** Recipient-bound `escrow` `approve(id, to)` + deadline/`Call.value` guards, `Token::set_minter` (`token_set_minter`) + `bridge` deposit sharding/allowlist/`total_burned <= total_minted`, `rwa` sharding + `rwa_set_paused`, `staking` self-stake/cooldown/unbond/`distribute_escrow` fixes, and `docs/CONTRACTS.md` / `ENTRY_POINTS` updated (`47` → `49`).
+- **Infra, Monitoring & Ops (`kovanica-l1#66` → `beb9160`, Track 8):** Nginx `/metrics` `403` + anchored CORS, fixed Prometheus alerts & Grafana `commit_latency`, soak `KOVANICA_RPC_AUTH: "enable"`, K8s/Helm ports/schema/`securityContext` hardening, and Ansible UFW/`SHA256SUMS`/`aarch64`/nginx/atomic backups.
+- **Apps & Web Hardening (`kovanica-apps#47` → `43256c1`, `kovanica-web#66` → `3296e99`, Tracks 7a/7b):** MV3 passkey PRF fail-closed, origin/frozen `chainId`/connected-tab isolation, `wallet-web` strict public-only SSRF proxy & `redirect: "error"`, desktop Tauri CSP & Android manifest hardening; Stripe redirect allowlist + `payment_status === "paid"` & `async_payment_succeeded`, `safe-url.ts` URI validation, and trusted proxy header hardening.
+- **Dead Grok Scaffold Cleanup (`kovanica-apps#48` → `c741219`, `kovanica-web#67` → `71be5a4`):** Removed unused Grok auth/preview/app-data/PWA scaffolding (`-9,699` lines in `wallet-web`, `-3,679` lines in `kovanica-web`) and tightened `kovanica-web` `security-headers.ts` to enforce `X-Frame-Options: DENY` and `frame-ancestors 'none'` unconditionally.
+- **`v1.0.1-node` Release (`kovanica-l1#67` → `9bb2dc1`):** Bumped Rust workspace (52 crates), `install.sh`, Ansible defaults, Helm/K8s manifests, and `README.md` to `1.0.1` and pushed tag `v1.0.1-node` to publish hardened `x86_64`/`aarch64` release binaries + chain-2 genesis bundle + `SHA256SUMS`.
+- **Deferred Consensus/Schema Follow-Ups:** Snapshot v2 format covering the 6 omitted state tables (`LIGHT_SET`, `EMISSION_POLICY`, `MINING_REWARD_STATE`, `FEE_ACCOUNTING_STATE`, `SESSION_KEYS`, `STORAGE_DEPOSITS`) and consensus activation heights (`CANCEL_PROTECTS_VESTED_FROM_HEIGHT`, `REJECT_UNIX_SECONDS_FROM_HEIGHT`) remain tracked for explicit activation-planned PRs.
 
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
