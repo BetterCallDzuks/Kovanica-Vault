@@ -15,7 +15,7 @@ Back to [[00 - Kovanica Protocol MOC]]
 | Network | Chain ID | Canonical Tag | Status |
 | :--- | :---: | :--- | :--- |
 | **Mainnet** | `1` | `1-f35df34c92001436` | Audit-frozen RC (`v1.0.0-mainnet`) · Launches **1.1.2027** |
-| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v0.3.0-node` Published** (`rpc-testnet.kovanica.online`, multi-seed `testnet.kovanica.online:8000`) |
+| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v0.3.0-node` published** · public testnet **down** since 2026-11-30 (`seed1` retired) · relaunch pending |
 | **Devnet** | `3` | `3-<ephemeral>` | Local development only |
 
 ## Engineering & Governance Guardrails
@@ -42,6 +42,7 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
 - **Security Advisory Cleared (`kovanica-l1` PR #48):** Bumped `snow` `0.10.0` → `0.10.2` (clearing `RUSTSEC-2026-0626`) and pointed `node/scripts/install.sh` at `BetterCallDzuks/kovanica-l1`; all CI gates (`cargo deny`, `cargo audit`, `gitleaks`, workspace tests) green.
 - **Published `v0.3.0-node` Release (`04d8984`):** Automated GitHub Release live with `x86_64`, `aarch64`, deterministic chain-2 genesis bundle (`sha256: 5857c83e...`, canonical tag `2-24cdb5fadd98b207`), and `SHA256SUMS`. End-to-end `install.sh --no-service` verified and `kovanica-web` `/download/*` routes updated to redirect directly to the release assets (PR #62).
 - **Mainnet Ceremony Dry-Run Verified:** `ops/genesis/ceremony.sh --network mainnet` refuses `--generate-keys`, reproduces byte-identical `mainnet/` genesis files deterministically, and cuts a chain-1 bundle matching canonical tag `1-f35df34c92001436` (`sha256: d0ac07ba...`).
+- **Public Testnet State:** Chain 2 remains **down** — the old `seed1` host was lost on 2026-11-30 and no replacement host is decided or ordered. The `v0.3.0-node` release and multi-seed provisioning are ready for relaunch, not live.
 
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]

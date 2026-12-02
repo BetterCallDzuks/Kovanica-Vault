@@ -9,9 +9,9 @@ tags:
   - hub
   - kovanica
   - kvnc
-status: live-testnet
+status: testnet-relaunch-pending
 mainnet_launch: 2027-01-01
-sdk_version: 0.9.0
+sdk_version: 1.0.0
 ---
 
 # Kovanica Protocol (KVNC)
@@ -66,7 +66,7 @@ sdk_version: 0.9.0
       <li>[[04 - Wave A-D Protocol Features]] — Batches, EIP-1559, Passkeys, Bridge</li>
       <li>[[05 - DeFi, AMM & KVP-106 RWA]] — /swap, /pools, /rwa & compliance</li>
       <li>[[08 - Client Applications & Browser Extension]] — wallet-web, MV3, Desktop, Mobile</li>
-      <li>[[09 - Developer SDK & Playground]] — kovanica-sdk v0.10.0 & 4-group studio</li>
+      <li>[[09 - Developer SDK & Playground]] — kovanica-sdk v1.0.0 & 4-group studio</li>
     </ul>
   </div>
   <div class="kovanica-card">
@@ -96,7 +96,7 @@ sdk_version: 0.9.0
 
 ```mermaid
 flowchart LR
-    L1["kovanica-l1\nHybrid PoW + GHOSTDAG\nWasmi Runtime"] -->|"JSON-RPC 2.0 / WS"| SDK["kovanica-sdk v0.10.0"]
+    L1["kovanica-l1\nHybrid PoW + GHOSTDAG\nWasmi Runtime"] -->|"JSON-RPC 2.0 / WS"| SDK["kovanica-sdk v1.0.0"]
     SDK --> WEB["kovanica-web\n38 Routes · 5 Tabs"]
     SDK --> APPS["kovanica-apps\nwallet-web · MV3 · Desktop · Mobile"]
     SDK --> PG["kovanica-playground\n4-Group Dev Studio"]
@@ -110,12 +110,12 @@ flowchart LR
 | Surface | URL | Status |
 | :--- | :--- | :--- |
 | **Apex Landing** | [kovanica.online](https://kovanica.online) | Live `200` |
-| **Testnet Portal** | [testnet.kovanica.online](https://testnet.kovanica.online) | Live `200` |
+| **Testnet Portal** | [testnet.kovanica.online](https://testnet.kovanica.online) | Down since 2026-11-30 (`seed1` retired) · relaunch pending |
 | **Documentation** | [docs.kovanica.online](https://docs.kovanica.online) | Live `200` |
 | **Built-in Playground** | [playground.kovanica.online](https://playground.kovanica.online) | Live `200` |
 | **Dashboard** | [dash.kovanica.online](https://dash.kovanica.online) | Live `200` |
-| **Pricing & Services** | [testnet.kovanica.online/pricing](https://testnet.kovanica.online/pricing) | Live `200` |
+| **Pricing & Services** | [testnet.kovanica.online/pricing](https://testnet.kovanica.online/pricing) | Down with testnet · relaunch pending |
 | **Privacy Policy** | [kovanica.online/privacy](https://kovanica.online/privacy) | Live `200` (Store-verified) |
 | **Mainnet Gate** | [mainnet.kovanica.online](https://mainnet.kovanica.online) | Live TLS `200` (Launching `1.1.2027`) |
-| **Public Testnet RPC** | `https://rpc-testnet.kovanica.online/rpc` | Live `200` (Chain `2`) |
+| **Public Testnet RPC** | `https://rpc-testnet.kovanica.online/rpc` | Down · relaunch pending (Chain `2`) |
 | **GitHub Organization** | [github.com/BetterCallDzuks](https://github.com/BetterCallDzuks) | 6 Public Repos |
