@@ -15,7 +15,7 @@ Back to [[00 - Kovanica Protocol MOC]]
 | Network | Chain ID | Canonical Tag | Status |
 | :--- | :---: | :--- | :--- |
 | **Mainnet** | `1` | `1-f35df34c92001436` | Audit-frozen RC (`v1.0.0-mainnet`) · Launches **1.1.2027** |
-| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v1.0.1-node` tagged (`9bb2dc1`)** · public testnet **down** since 2026-11-30 (`seed1` retired) · relaunch pending |
+| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v1.0.2-node` tagged (`fc78fee`)** · public testnet **down** since 2026-11-30 (`seed1` retired) · relaunch pending |
 | **Devnet** | `3` | `3-<ephemeral>` | Local development only |
 
 ## Engineering & Governance Guardrails
@@ -61,8 +61,10 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
 - **Infra, Monitoring & Ops (`kovanica-l1#66` → `beb9160`, Track 8):** Nginx `/metrics` `403` + anchored CORS, fixed Prometheus alerts & Grafana `commit_latency`, soak `KOVANICA_RPC_AUTH: "enable"`, K8s/Helm ports/schema/`securityContext` hardening, and Ansible UFW/`SHA256SUMS`/`aarch64`/nginx/atomic backups.
 - **Apps & Web Hardening (`kovanica-apps#47` → `43256c1`, `kovanica-web#66` → `3296e99`, Tracks 7a/7b):** MV3 passkey PRF fail-closed, origin/frozen `chainId`/connected-tab isolation, `wallet-web` strict public-only SSRF proxy & `redirect: "error"`, desktop Tauri CSP & Android manifest hardening; Stripe redirect allowlist + `payment_status === "paid"` & `async_payment_succeeded`, `safe-url.ts` URI validation, and trusted proxy header hardening.
 - **Dead Grok Scaffold Cleanup (`kovanica-apps#48` → `c741219`, `kovanica-web#67` → `71be5a4`):** Removed unused Grok auth/preview/app-data/PWA scaffolding (`-9,699` lines in `wallet-web`, `-3,679` lines in `kovanica-web`) and tightened `kovanica-web` `security-headers.ts` to enforce `X-Frame-Options: DENY` and `frame-ancestors 'none'` unconditionally.
-- **`v1.0.1-node` Release (`kovanica-l1#67` → `9bb2dc1`):** Bumped Rust workspace (52 crates), `install.sh`, Ansible defaults, Helm/K8s manifests, and `README.md` to `1.0.1` and pushed tag `v1.0.1-node` to publish hardened `x86_64`/`aarch64` release binaries + chain-2 genesis bundle + `SHA256SUMS`.
-- **Deferred Consensus/Schema Follow-Ups:** Snapshot v2 format covering the 6 omitted state tables (`LIGHT_SET`, `EMISSION_POLICY`, `MINING_REWARD_STATE`, `FEE_ACCOUNTING_STATE`, `SESSION_KEYS`, `STORAGE_DEPOSITS`) and consensus activation heights (`CANCEL_PROTECTS_VESTED_FROM_HEIGHT`, `REJECT_UNIX_SECONDS_FROM_HEIGHT`) remain tracked for explicit activation-planned PRs.
+- **`v1.0.1-node` Release (`kovanica-l1#67` → `9bb2dc1`):** Bumped Rust workspace (52 crates), `install.sh`, Ansible defaults, Helm/K8s manifests, and `README.md` to `1.0.1` and published hardened `x86_64`/`aarch64` release binaries + chain-2 genesis bundle + `SHA256SUMS`.
+- **Snapshot v2 Full-State Format (`kovanica-l1#68` → `4a07f4c`):** Added `KVSNSP02` (`SNAPSHOT_VERSION = 2`) covering all 6 previously omitted persistent state tables (`LIGHT_SET`, `EMISSION_POLICY`, `MINING_REWARD_STATE`, `FEE_ACCOUNTING_STATE`, `SESSION_KEYS`, `STORAGE_DEPOSITS`) with `aux_state_leaf` cryptographic binding and backwards-compatible v1/v0 decode & import.
+- **Genesis Contract Safety Gates (`kovanica-l1#69` → `ad7d255`):** Activated `REJECT_UNIX_SECONDS_FROM_HEIGHT = 0` (`htlc`, `vault`, `escrow`) and `CANCEL_PROTECTS_VESTED_FROM_HEIGHT = 0` (`vault`) from block 0 for Mainnet (`1.1.2027`) and fresh Testnet/Devnet launches.
+- **`v1.0.2-node` Release (`kovanica-l1#70` → `fc78fee`):** Bumped workspace & deployment defaults to `1.0.2` and published `v1.0.2-node` release binaries + chain-2 genesis bundle + `SHA256SUMS`; synced `kovanica-apps` `kovanicaL1.testedRevision` and `kovanica-web` `/download/*` redirects.
 
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
