@@ -44,6 +44,15 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
 - **Mainnet Ceremony Dry-Run Verified:** `ops/genesis/ceremony.sh --network mainnet` refuses `--generate-keys`, reproduces byte-identical `mainnet/` genesis files deterministically, and cuts a chain-1 bundle matching canonical tag `1-f35df34c92001436` (`sha256: d0ac07ba...`).
 - **Public Testnet State:** Chain 2 remains **down** — the old `seed1` host was lost on 2026-11-30 and no replacement host is decided or ordered. The `v0.3.0-node` release and multi-seed provisioning are ready for relaunch, not live.
 
+## Internal Security Audit Tracks 1–3 & Cross-Repo Pin Sync (`2026-12-02`)
+
+- **`kovanica-l1` Hardening (`#55`–`#61`, `main` @ `7b98300`):**
+  - Crypto & FFI (`#55`): zeroized secret key material, redacted VRF `Debug` output, hardened local RPC & `kovanica-light-ffi` bounds.
+  - Execution & Wasmi Runtime (`#56`, `#57`, `#59`, `#60`): atomic batch rollback, hybrid treasury vesting at 4s cadence + fail-closed `NoStake82M` guard, rejection of NaN-producing WASM float operators for cross-arch determinism, enforced Wasmi compile limits, host storage key/probe & CPI gas metering, and CPI breadth cap.
+  - Consensus Replay & Audit Minors (`#58`, `#61`): scoped MysticGhost replay `previous_tips` to prior rounds, closed Track 1–3 minors, added mainnet genesis tag pin test, and synced ADR/tokenomics docs.
+- **`kovanica-sdk` Hardening (`#38`–`#39`, `main` @ `44221f6`):** Zeroized wallet secrets, hid `secretKey` from JSON serialization, added canonical DNS seeds/RPC defaults, and replaced variable-time BigInt Ed25519 math with constant-time `@noble/curves`.
+- **Ecosystem Alignment:** `kovanica-apps` defaulted fresh MV3 browser extension installs to Testnet Chain 2 (`#44`) and synced SDK/L1 pins (`#45`); `kovanica-playground` synced SDK pin to `44221f6` (`#34`).
+
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
 - [[03 - PRO-21 Address & Cryptography]]
