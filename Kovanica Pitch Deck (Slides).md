@@ -114,7 +114,7 @@ Six sustainable revenue streams **independent of KVNC token price** — backed b
   - External cryptographic & consensus security audit of `kovanica-l1` (`v1.0.0-mainnet` freeze).
   - Provision missing Mainnet DNS (`pool`, `rpc-mainnet`, `seed.kovanica.online`, `CAA`) & execute 3-node full-mesh dress rehearsals (`docs/pre-mainnet-2027-infra-prep.md`).
 - **T0 Genesis (`1.1.2027`):**
-  - Mainnet Chain `1` (`1-f35df34c92001436`) activation.
+  - Mainnet Chain `1` (`1-9b919beb41437b4e`) activation.
 
 ---
 

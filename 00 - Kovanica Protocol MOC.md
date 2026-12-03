@@ -11,7 +11,7 @@ tags:
   - kvnc
 status: testnet-relaunch-pending
 mainnet_launch: 2027-01-01
-sdk_version: 1.0.0
+sdk_version: 1.0.1
 ---
 
 # Kovanica Protocol (KVNC)
@@ -42,7 +42,7 @@ sdk_version: 1.0.0
   <div class="kovanica-kpi">
     <div class="kovanica-kpi-label">Mainnet Genesis</div>
     <div class="kovanica-kpi-value">1.1.2027</div>
-    <div class="kovanica-kpi-sub">Chain 1 · 1-f35df34c92001436</div>
+    <div class="kovanica-kpi-sub">Chain 1 · 1-9b919beb41437b4e</div>
   </div>
 </div>
 
@@ -66,7 +66,7 @@ sdk_version: 1.0.0
       <li>[[04 - Wave A-D Protocol Features]] — Batches, EIP-1559, Passkeys, Bridge</li>
       <li>[[05 - DeFi, AMM & KVP-106 RWA]] — /swap, /pools, /rwa & compliance</li>
       <li>[[08 - Client Applications & Browser Extension]] — wallet-web, MV3, Desktop, Mobile</li>
-      <li>[[09 - Developer SDK & Playground]] — kovanica-sdk v1.0.0 & 4-group studio</li>
+      <li>[[09 - Developer SDK & Playground]] — kovanica-sdk v1.0.1 & 4-group studio</li>
     </ul>
   </div>
   <div class="kovanica-card">
@@ -96,7 +96,7 @@ sdk_version: 1.0.0
 
 ```mermaid
 flowchart LR
-    L1["kovanica-l1\nHybrid PoW + GHOSTDAG\nWasmi Runtime"] -->|"JSON-RPC 2.0 / WS"| SDK["kovanica-sdk v1.0.0"]
+    L1["kovanica-l1\nHybrid PoW + GHOSTDAG\nWasmi Runtime"] -->|"JSON-RPC 2.0 / WS"| SDK["kovanica-sdk v1.0.1"]
     SDK --> WEB["kovanica-web\n38 Routes · 5 Tabs"]
     SDK --> APPS["kovanica-apps\nwallet-web · MV3 · Desktop · Mobile"]
     SDK --> PG["kovanica-playground\n4-Group Dev Studio"]

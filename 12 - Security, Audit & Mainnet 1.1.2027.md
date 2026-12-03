@@ -14,8 +14,8 @@ Back to [[00 - Kovanica Protocol MOC]]
 
 | Network | Chain ID | Canonical Tag | Status |
 | :--- | :---: | :--- | :--- |
-| **Mainnet** | `1` | `1-f35df34c92001436` | Audit-frozen RC (`v1.0.0-mainnet`) · Launches **1.1.2027** |
-| **Testnet** | `2` | `2-24cdb5fadd98b207` | **`v1.0.2-node` tagged (`fc78fee`)** · public testnet **down** since 2026-11-30 (`seed1` retired) · relaunch pending |
+| **Mainnet** | `1` | `1-9b919beb41437b4e` | Owner-custody genesis frozen (`v1.0.3-node`, `308b765`) · Launches **1.1.2027** |
+| **Testnet** | `2` | `2-cacc3b6fc60b798b` | **`v1.0.3-node` tagged (`308b765`)** · local staging re-genesis verified; public VPS 3-seed relaunch pending |
 | **Devnet** | `3` | `3-<ephemeral>` | Local development only |
 
 ## Engineering & Governance Guardrails
@@ -68,7 +68,12 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
 - **External Audit Dossier Refresh & Hybrid PoW-Only Ecosystem Cleanup (`2026-12-03`):**
   - Regenerated external audit dossier at `v1.0.2-node` (`fc78fee`): `kovanica-audit-dossier-fc78fee.tar.gz` (`9.7M`, SHA-256 `75d1d0e530e18b753e9230b68ceddf6a2f3803a3ba2708f5888e917e34ffb1d0`).
   - Upgraded local Armbian Chain 2 staging seed to `kovanica-node 1.0.2` (`8dd4ba2b...`, verified `2-24cdb5fadd98b207`).
-  - Removed obsolete PoS/validator/Mysticeti/slashing documents (`VALIDATOR-ONBOARDING.md`, `FORK-POLICY.md`, `ADR-0001`, `RFC-009`–`RFC-012`), dead `/stake` console UI, and legacy staking RPC methods from `kovanica-sdk` (`v1.0.0`) and `kovanica-playground`, preserving canonical genesis tags (`1-f35df34c92001436` and `2-24cdb5fadd98b207`).
+  - Removed obsolete PoS/validator/Mysticeti/slashing documents (`VALIDATOR-ONBOARDING.md`, `FORK-POLICY.md`, `ADR-0001`, `RFC-009`–`RFC-012`), dead `/stake` console UI, and legacy staking RPC methods from `kovanica-sdk` (`v1.0.0`) and `kovanica-playground`.
+- **Owner-Custody Re-Genesis & `v1.0.3-node` Release (`kovanica-l1#72` → `308b765`, `kovanica-sdk v1.0.1` → `cdbf8d6`, `2026-12-03`):**
+  - Generated 13 owner-controlled HD Keystore v2 wallets (`BIP-39` 24-word + `BIP-44 m/44'/3007'/0'/0'/0'`, CLI==SDK parity verified) covering Mainnet (`founder`, `treasury`, `seed-1..5`) and Testnet (`founder`, `treasury`, `faucet`, `seed-1..3`).
+  - Executed deterministic genesis ceremonies via `ops/genesis/ceremony.sh`, freezing new canonical tags **`1-9b919beb41437b4e`** (Mainnet bundle SHA-256 `d7bc791fd2496b325eff31a62f91ecf1e52c40c0789cc75fbd469f4a40066ebf`) and **`2-cacc3b6fc60b798b`** (Testnet bundle SHA-256 `ca285b3fdcf764586e77ad1e26f65d9759e380a63f0d100e34e1332dc2acc9f9`) with unchanged `NoStake82M` tokenomics.
+  - Re-genesised local Armbian staging node + `100,000 KVNC` Testnet faucet (`tx_hash` dispense verified E2E) and synced tags across all 6 repositories + Vault.
+  - Packaged refreshed external audit dossier at `v1.0.3-node` (`308b765`): `kovanica-audit-dossier-308b765.tar.gz` (`9.6M`, SHA-256 `405f37c59f8b2af5fa96cdc51c6edde8f64fdddb0f88d77dea41cfaa83395e63`).
 
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
