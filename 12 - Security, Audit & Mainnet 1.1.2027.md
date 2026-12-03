@@ -65,6 +65,10 @@ Full live audit, P0–P3 security hardening completion (`kovanica-l1` PRs #33, #
 - **Snapshot v2 Full-State Format (`kovanica-l1#68` → `4a07f4c`):** Added `KVSNSP02` (`SNAPSHOT_VERSION = 2`) covering all 6 previously omitted persistent state tables (`LIGHT_SET`, `EMISSION_POLICY`, `MINING_REWARD_STATE`, `FEE_ACCOUNTING_STATE`, `SESSION_KEYS`, `STORAGE_DEPOSITS`) with `aux_state_leaf` cryptographic binding and backwards-compatible v1/v0 decode & import.
 - **Genesis Contract Safety Gates (`kovanica-l1#69` → `ad7d255`):** Activated `REJECT_UNIX_SECONDS_FROM_HEIGHT = 0` (`htlc`, `vault`, `escrow`) and `CANCEL_PROTECTS_VESTED_FROM_HEIGHT = 0` (`vault`) from block 0 for Mainnet (`1.1.2027`) and fresh Testnet/Devnet launches.
 - **`v1.0.2-node` Release (`kovanica-l1#70` → `fc78fee`):** Bumped workspace & deployment defaults to `1.0.2` and published `v1.0.2-node` release binaries + chain-2 genesis bundle + `SHA256SUMS`; synced `kovanica-apps` `kovanicaL1.testedRevision` and `kovanica-web` `/download/*` redirects.
+- **External Audit Dossier Refresh & Hybrid PoW-Only Ecosystem Cleanup (`2026-12-03`):**
+  - Regenerated external audit dossier at `v1.0.2-node` (`fc78fee`): `kovanica-audit-dossier-fc78fee.tar.gz` (`9.7M`, SHA-256 `75d1d0e530e18b753e9230b68ceddf6a2f3803a3ba2708f5888e917e34ffb1d0`).
+  - Upgraded local Armbian Chain 2 staging seed to `kovanica-node 1.0.2` (`8dd4ba2b...`, verified `2-24cdb5fadd98b207`).
+  - Removed obsolete PoS/validator/Mysticeti/slashing documents (`VALIDATOR-ONBOARDING.md`, `FORK-POLICY.md`, `ADR-0001`, `RFC-009`–`RFC-012`), dead `/stake` console UI, and legacy staking RPC methods from `kovanica-sdk` (`v1.0.0`) and `kovanica-playground`, preserving canonical genesis tags (`1-f35df34c92001436` and `2-24cdb5fadd98b207`).
 
 ## Related Notes
 - [[01 - Consensus & L1 Architecture]]
